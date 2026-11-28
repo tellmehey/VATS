@@ -4,13 +4,16 @@ import time
 
 FRAME_DELTA = 1 / 30
 
-gameState =
+gameState = ""
 health = 100.0
 concentration = 100
 cooldowns = 1
+Damage = 10
 attackArea = ""
+ArmorRate = 1 # 0 is complete negation & 1 is no armor
+Resistance = 1 # this is tough skin var... might delete soon
 
-Health = 0
+eHealth = 0
 eAttack = 0
 eSkill = 0
 eBerzerk = 0
@@ -24,6 +27,7 @@ def wait(s):
 
 # world functions
 def worldInit():
+    global Days
     for i in range(0, 365):
         Days.append(random.randint(1, 3))
     # add more world stuff soon
