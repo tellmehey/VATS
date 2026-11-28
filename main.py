@@ -2,21 +2,34 @@ import random
 import os
 import time
 
-gameState = ""
+FRAME_DELTA = 1 / 30
+
+gameState =
 health = 100.0
 concentration = 100
 cooldowns = 1
-eHealth = 0
+attackArea = ""
+
+Health = 0
 eAttack = 0
 eSkill = 0
 eBerzerk = 0
 eBerzerking = False
 
+# system variables
 def clears():
     os.system('cls' if os.name == 'nt' else 'clear')
 def wait(s):
     time.sleep(s*cooldowns)
 
+# world functions
+def worldInit():
+    for i in range(0, 365):
+        Days.append(random.randint(1, 3))
+    # add more world stuff soon
+
+
+# player functions
 def AttackPlayer(dmg):
     global health
     health -= dmg * ArmorRate * Resistance
@@ -30,6 +43,7 @@ def AttackEnemy(dmg, area):
         eHealth -= dmg
         eSkill -= random.randint(1, 7) + dmg / 2
 
+# enemy functions
 def enemyInit(lvl, skill):
     global eHealth, eAttack, eBerzerk, eBerzerking, eSkill
     eHealth = 75 + ((lvl - 1) * 5)
@@ -37,7 +51,6 @@ def enemyInit(lvl, skill):
     eAttack = 5 + 2 * skill
     eBerzerk = 0
     eBerzerking = False
-
 def enemyThink():
     global eHealth, eAttack, eBerzerk, eBerzerking, eSkill
     if eHealth <= 20: # instant berzerk
@@ -49,6 +62,10 @@ def enemyThink():
         AttackPlayer(eAttack * 1.5)
     elif random.randint(1, 100) <= eSkill: # is it skilled enough to attack again?
         AttackPlayer(eAttack)
+
+# pre game setup
+worldInit()
+enemyInit(1, 10)
 
 gameState = input("Start vats? (y/n/m/x):\n> ")
 if gameState == "m":
@@ -63,8 +80,17 @@ while gameState != "out":
     while gameState == "in":
         print(f"Health: {health}  Concentration: {concentration}")
         action = input("1. Attack\n2. Heal\n3. Reload\n4. Exit\n > ")
-        if action == "1":
-            pass
+        if action == "1": # attack
+            attackArea = input("1. Head\n2. Body\n3. Arms\n > ") # the vats part of the game
+            if attackArea == "1":
+                attackArea = "head"
+            elif attackArea == "2":
+                attackArea = "body"
+            elif attackArea == "3":
+                attackArea = "arms"
+            else:
+                attackArea = "body"
+            AttackEnemy(Damage, attackArea)
         elif action == "2":
             pass
         elif action == "3":
