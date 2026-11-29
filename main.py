@@ -1,6 +1,7 @@
 import random
 import os
 import time
+import tfxts as fx
 
 FRAME_DELTA = 1 / 30
 RED = '\033[31m' # colors & formatting
@@ -99,6 +100,13 @@ def enemyThink():
 # pre game setup
 worldInit()
 enemyInit(1, 10)
+
+fx.render("mone")
+fx.render("mtwo")
+fx.render("mthr")
+fx.render("mfur")
+fx.render("mfiv")
+fx.render("msix")
 
 gameState = input("Start vats? (y/n/m/x):\n> ")
 
