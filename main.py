@@ -101,12 +101,7 @@ def enemyThink():
 worldInit()
 enemyInit(1, 10)
 
-fx.render("mone")
-fx.render("mtwo")
-fx.render("mthr")
-fx.render("mfur")
-fx.render("mfiv")
-fx.render("msix")
+fx.render("monster")
 
 gameState = input("Start vats? (y/n/m/x):\n> ")
 
