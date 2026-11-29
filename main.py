@@ -11,7 +11,10 @@ cooldowns = 1
 Damage = 10
 attackArea = ""
 ArmorRate = 1 # 0 is complete negation & 1 is no armor
-Resistance = 1 # this is tough skin var... might delete soon
+inventory = []
+Days = []
+day = 0
+totalDay = 0
 
 eHealth = 0
 eAttack = 0
@@ -27,16 +30,30 @@ def wait(s):
 
 # world functions
 def worldInit():
-    global Days
+    global Days, day, totalDay
     for i in range(0, 365):
         Days.append(random.randint(1, 3))
+    day = 0
     # add more world stuff soon
-
+def findLoot(type):
+    global inventory
+    if type == 1: # add more loot types later or smth
+        inventory.append("Health Potion")
+        if random.randint(1, 2) == 2:
+            inventory.append("Health Mega-Potion")
+    elif type == 2:
+        inventory.append("Ammo")
+    elif type == 3:
+        inventory.append("Armor")
+    elif type == 4:
+        inventory.append("Weapon")
+    else:
+        pass
 
 # player functions
 def AttackPlayer(dmg):
     global health
-    health -= dmg * ArmorRate * Resistance
+    health -= dmg * ArmorRate
 def AttackEnemy(dmg, area):
     global eHealth, eSkill
     if area == "head":
