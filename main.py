@@ -104,7 +104,7 @@ gameState = input("Start vats? (y/n/m/x):\n> ")
 if gameState == "R":
     for i in range(1000):
         print(f"{RED}{BOLD}{i}{RESET}")
-        wait(FRAME_DELTA)
+        wait(FRAME_DELTA/2)
 
 if gameState == "m":
     cooldowns = 0
