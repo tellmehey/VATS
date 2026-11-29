@@ -30,3 +30,14 @@ def render(art):
         print(sword)
     elif art == "mone":
         print(mone)
+    elif art == "mtwo":
+        print(mtwo)
+    elif art == "mthr":
+        print(mthr)
+    elif art == "mfur":
+        print(mfur)
+    elif art == "mfiv":
+        print(mfiv)
+    elif art == "msix":
+        print(msix)
+    
