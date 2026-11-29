@@ -3,6 +3,10 @@ import os
 import time
 
 FRAME_DELTA = 1 / 30
+RED = '\033[31m' # colors & formatting
+GREEN = '\033[32m'
+BOLD = '\033[1m'
+RESET = '\033[0m'
 
 gameState = ""
 health = 100.0
@@ -23,7 +27,7 @@ eBerzerk = 0
 eBerzerking = False
 
 # system variables
-def clears():
+def clearsThis():
     os.system('cls' if os.name == 'nt' else 'clear')
 def wait(s):
     time.sleep(s*cooldowns)
@@ -76,19 +80,32 @@ def enemyThink():
     global eHealth, eAttack, eBerzerk, eBerzerking, eSkill
     if eHealth <= 20: # instant berzerk
         eBerzerking = True
+        print("The enemy has berzerked! (1.5x Incoming Damage Multiplier)")
     elif eBerzerk >= 100:
         eBerzerking = True
+        print("The enemy has berzerked! (1.5x Incoming Damage Multiplier)")
 
-    if eBerzerking: # attack
+
+    if eBerzerking: # always attack
         AttackPlayer(eAttack * 1.5)
+        print(f"The enemy has attacked you for {eAttack * 1.5} DMG! (Your health: {health})")
     elif random.randint(1, 100) <= eSkill: # is it skilled enough to attack again?
         AttackPlayer(eAttack)
+        print(f"The enemy has attacked you for {eAttack} DMG! (Your health: {health})")
+    else:
+        print("The enemy isn't skilled enough to attack so soon again! (No damage taken)")
 
 # pre game setup
 worldInit()
 enemyInit(1, 10)
 
 gameState = input("Start vats? (y/n/m/x):\n> ")
+
+if gameState == "R":
+    for i in range(1000):
+        print(f"{RED}{BOLD}{i}{RESET}")
+        wait(FRAME_DELTA)
+
 if gameState == "m":
     cooldowns = 0
     gameState = "in"
@@ -96,18 +113,22 @@ elif gameState == "x":
     gameState = "out"
 elif gameState == "y":
     gameState = "in"
+else:
+    gameState = "out"
 
+clearsThis()
 while gameState != "out":
     while gameState == "in":
-        print(f"Health: {health}  Concentration: {concentration}")
-        action = input("1. Attack\n2. Heal\n3. Reload\n4. Exit\n > ")
+        print(f"Health: {health}\nConcentration: {concentration}")
+        action = input("1. Attack\n2. Heal\n3. Reload\n4. Exit\n\n> ")
         if action == "1": # attack
-            attackArea = input("1. Head\n2. Body\n3. Arms\n > ") # the vats part of the game
-            if attackArea == "1":
+            attackArea = input("\n   1. Head (-25 Concentration)\n   2. Body (-0 Consentration)\n   3. Arms (-10 Concentration)\n\n   > ")
+            # the vats part of the game ^^^
+            if attackArea == "1" and concentration >= 25:
                 attackArea = "head"
             elif attackArea == "2":
                 attackArea = "body"
-            elif attackArea == "3":
+            elif attackArea == "3" and concentration >= 10:
                 attackArea = "arms"
             else:
                 attackArea = "body"
@@ -119,6 +140,10 @@ while gameState != "out":
         elif action == "4":
             gameState = "out"
             print("come back again...")
-        print("NEW TURN")
+        print("Enemy Data:")
+        print(f"[+]: {eHealth}\nChances of berzerking: {eBerzerk}%")
+        wait(0.5)
+        enemyThink()
+        input("> ")
+        clearsThis()
         wait(1)
-        clears()
