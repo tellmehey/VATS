@@ -10,12 +10,15 @@ on:
 
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v1
+        with:
+          fetch-depth: 0
 
       - name: Get bump version
         id: bump_label
@@ -26,20 +29,18 @@ jobs:
           label_value_order: "patch,minor,major,ignore"
           default_label_value: patch
 
-
-      - name: create tag to release
+      - name: Create tag to release
         id: tag_version
         uses: mathieudutour/github-tag-action@v6.1
-        with: 
+        with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           default_bump: ${{ steps.bump_label.outputs.label_value }}
           dry_run: ${{ github.event_name == 'pull_request' }}
           tag_prefix: v
 
-
-      - name: create release
+      - name: Create release
+        if: github.event_name != 'pull_request'
         uses: ncipollo/release-action@v1
-        if: ${{ github.event_name != 'pull_request' }}
         with:
           tag: ${{ steps.tag_version.outputs.new_tag }}
           name: Release ${{ steps.tag_version.outputs.new_tag }}
