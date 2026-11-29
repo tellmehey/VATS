@@ -9,6 +9,7 @@ BOLD = '\033[1m'
 RESET = '\033[0m'
 
 gameState = ""
+playerClass = "" # hunter, medic, engineer, warlock, witch, etc
 health = 100.0
 concentration = 100
 cooldowns = 1
@@ -144,6 +145,6 @@ while gameState != "out":
         print(f"[+]: {eHealth}\nChances of berzerking: {eBerzerk}%")
         wait(0.5)
         enemyThink()
-        input("> ")
+        input("Press enter to continue...")
         clearsThis()
         wait(1)
