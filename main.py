@@ -10,11 +10,14 @@ BOLD = '\033[1m'
 RESET = '\033[0m'
 
 gameState = ""
-playerClass = "" # hunter, medic, engineer, warlock, witch, etc
+playerClass = "" # classes
 health = 100.0
 concentration = 100
 cooldowns = 1
 Damage = 10
+ammoNow = 16 # magazine currently
+ammoMax = 16 # max magazine size
+ammoTotal = 16 # total ammo
 attackArea = ""
 ArmorRate = 1 # 0 is complete negation & 1 is no armor
 inventory = []
@@ -124,24 +127,37 @@ clearsThis()
 while gameState != "out":
     while gameState == "in":
         print(f"Health: {health}\nConcentration: {concentration}")
-        action = input("1. Attack\n2. Heal\n3. Reload\n4. Exit\n\n> ")
+        action = input("1. Attack\n2. Heal\n3. Abilities\n4. Reload\n5. Exit\n\n> ")
         if action == "1": # attack
             attackArea = input("\n   1. Head (-25 Concentration)\n   2. Body (-0 Consentration)\n   3. Arms (-10 Concentration)\n\n   > ")
             # the vats part of the game ^^^
-            if attackArea == "1" and concentration >= 25:
-                attackArea = "head"
-            elif attackArea == "2":
-                attackArea = "body"
-            elif attackArea == "3" and concentration >= 10:
-                attackArea = "arms"
+            if ammoNow > 0:
+                if attackArea == "1" and concentration >= 25:
+                    attackArea = "head"
+                    concentration -= 25
+                elif attackArea == "2":
+                    attackArea = "body"
+                elif attackArea == "3" and concentration >= 10:
+                    attackArea = "arms"
+                    concentration -= 10
+                else: # pity
+                    attackArea = "body"
+                ammoNow -= 1
+                AttackEnemy(Damage, attackArea)
             else:
-                attackArea = "body"
-            AttackEnemy(Damage, attackArea)
-        elif action == "2":
+                print("You have no ammo! Reload first!") # respect the laws of physics
+        elif action == "2": # heal // load in and check num of potions in inventory
             pass
-        elif action == "3":
+        elif action == "3": # abilities
             pass
-        elif action == "4":
+        elif action == "4": # reload
+            reloadAmount = int(input(f"How much ammo do you want to reload? (Current: {ammoNow}/{ammoMax}, Total: {ammoTotal})\n> "))
+            if ammoTotal >= reloadAmount:
+                ammoNow += reloadAmount
+                ammoTotal -= reloadAmount
+            else:
+                print("You don't have that much ammo!")
+        elif action == "5": # exit
             gameState = "out"
             print("come back again...")
         print("Enemy Data:")
